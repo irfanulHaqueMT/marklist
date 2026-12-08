@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Marklist Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>Marklist Generator</h1>
+      <p>Enter marks, check the preview, download an official A4 marklist.</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <div class="col-main">
+
+      <!-- School settings (saved in this browser) -->
+      <section class="card">
+        <h2>School details</h2>
+        <div class="grid2">
+          <label>School name *<input id="schoolName" autocomplete="off" placeholder="e.g. Government Higher Secondary School"></label>
+          <label>School logo (optional)
+            <input id="logo" type="file" accept="image/*">
+            <button type="button" class="link" id="removeLogo" hidden>Remove logo</button>
+          </label>
+          <label class="full">School address<input id="schoolAddress" autocomplete="off" placeholder="Street, town, district, PIN"></label>
+        </div>
+      </section>
+
+      <!-- Student details -->
+      <section class="card">
+        <h2>Student information</h2>
+        <div class="grid2">
+          <label>Student name *<input id="studentName" autocomplete="off"></label>
+          <label>Admission / register number *<input id="regNo" autocomplete="off"></label>
+          <label>Academic year *<input id="acadYear" placeholder="2026-2027"></label>
+          <label>Examination name *<input id="examName" list="examList" placeholder="First Term">
+            <datalist id="examList"><option>First Term</option><option>Mid Term</option><option>Second Term</option><option>Final Examination</option></datalist>
+          </label>
+          <label>Class *<select id="className"></select></label>
+          <label>Division *<select id="division"></select></label>
+          <label>Date of examination *<input id="examDate" type="date"></label>
+        </div>
+      </section>
+
+      <!-- Subjects -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Subjects and marks</h2>
+          <div class="btn-row">
+            <button type="button" class="btn primary sm" id="addSubject">+ Add subject</button>
+            <button type="button" class="btn ghost sm" id="clearSubjects">Clear all subjects</button>
+          </div>
+        </div>
+        <div class="subj-head" aria-hidden="true"><span>#</span><span>Subject</span><span>Max marks</span><span>Marks obtained</span><span>%</span><span></span></div>
+        <div id="subjectList"></div>
+      </section>
+
+      <!-- Grading configuration -->
+      <section class="card">
+        <h2>Pass mark and grading</h2>
+        <div class="grid2">
+          <label>Pass mark (%)<input id="passMark" type="number" min="0" max="100" step="1"></label>
+          <label class="check"><input id="requireEach" type="checkbox"> Student must also pass every subject</label>
+        </div>
+        <div class="grade-head"><span>Grade</span><span>Minimum %</span></div>
+        <div id="gradeList"></div>
+        <div class="btn-row">
+          <button type="button" class="btn ghost sm" id="addGrade">+ Add grade</button>
+          <button type="button" class="btn ghost sm" id="resetGrades">Restore default grades</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Live summary + actions -->
+    <aside class="col-side">
+      <section class="card sticky">
+        <h2>Result summary</h2>
+        <dl class="sum">
+          <div><dt>Total maximum marks</dt><dd id="sMax">0</dd></div>
+          <div><dt>Total marks obtained</dt><dd id="sObt">0</dd></div>
+          <div><dt>Overall percentage</dt><dd id="sPct">0.00%</dd></div>
+          <div><dt>Overall grade</dt><dd id="sGrade">-</dd></div>
+          <div><dt>Result</dt><dd><span id="sResult" class="badge">-</span></dd></div>
+        </dl>
+        <div id="errors" class="errors" role="alert" hidden></div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="btnPreview">Preview marklist</button>
+          <button type="button" class="btn dark" id="btnPdf">Download PDF</button>
+          <button type="button" class="btn ghost" id="btnPrint">Print</button>
+          <button type="button" class="btn danger" id="btnReset">Reset form</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Marklist preview -->
+  <section id="previewSection" class="wrap preview" hidden>
+    <h2>Marklist preview</h2>
+    <div id="previewWrap"><div id="scaler"><article id="marklist"></article></div></div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
